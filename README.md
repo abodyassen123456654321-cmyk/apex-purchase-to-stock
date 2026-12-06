@@ -56,7 +56,9 @@ Purchase Request → Approvals (by amount) → Purchase Order → Goods Receipt 
 
 ## Installation
 
-Run the scripts in order (SQL Workshop > SQL Scripts):
+Quick install: upload and run `install_all.sql` (SQL Workshop > SQL Scripts). It contains scripts 01-05 and 07-09 in the right order.
+
+Or run the scripts one by one, in this order (SQL Workshop > SQL Scripts):
 
 1. `01_tables.sql`
 2. `02_seed_data.sql`
