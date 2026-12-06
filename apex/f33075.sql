@@ -1805,24 +1805,23 @@ wwv_flow_imp_page.create_jet_chart_series(
 ,p_items_label_display_as=>'PERCENT'
 ,p_threshold_display=>'onIndicator'
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000017)
-,p_plug_name=>'Items below reorder level'
+,p_name=>'Items below reorder level'
 ,p_static_id=>'items-below-reorder-level'
+,p_template=>4075786578761660127
+,p_display_sequence=>40
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>40
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select warehouse_name, item_code, item_name, qty_on_hand, reorder_level, uom',
 '  from p2s_v_stock',
 ' where below_reorder = ''Y''',
 ' order by qty_on_hand - reorder_level'))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -2173,27 +2172,26 @@ wwv_flow_imp_page.create_page_plug(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000043)
-,p_plug_name=>'Request'
+,p_name=>'Request'
 ,p_static_id=>'request'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>20
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select pr_number, status, requester_name, warehouse_name, request_date, needed_by_date,',
 '       justification, total_amount, pending_role, po_number',
 '  from p2s_v_pr',
 ' where pr_id = :P11_PR_ID'))
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P11_PR_ID'
+,p_display_condition_type=>'ITEM_IS_NOT_NULL'
+,p_display_when_condition=>'P11_PR_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
-,p_plug_display_condition_type=>'ITEM_IS_NOT_NULL'
-,p_plug_display_when_condition=>'P11_PR_ID'
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -2319,16 +2317,17 @@ wwv_flow_imp_page.create_report_columns(
 ,p_derived_column=>'N'
 ,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000054)
-,p_plug_name=>'Lines'
+,p_name=>'Lines'
 ,p_static_id=>'lines'
+,p_template=>4075786578761660127
+,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>30
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select l.pr_line_id, l.line_no, l.item_code, l.item_name, l.uom, l.quantity, l.est_unit_price, l.line_amount,',
 '       case when h.status = ''DRAFT'' and h.requester_username = upper(:APP_USER) then ''Delete'' end delete_link',
 '  from p2s_v_pr_lines l',
@@ -2337,11 +2336,9 @@ wwv_flow_imp_page.create_page_plug(
 ' order by l.line_no'))
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P11_PR_ID'
+,p_display_condition_type=>'ITEM_IS_NOT_NULL'
+,p_display_when_condition=>'P11_PR_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
-,p_plug_display_condition_type=>'ITEM_IS_NOT_NULL'
-,p_plug_display_when_condition=>'P11_PR_ID'
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -2462,27 +2459,26 @@ wwv_flow_imp_page.create_report_columns(
 ,p_derived_column=>'N'
 ,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000064)
-,p_plug_name=>'Approval history'
+,p_name=>'Approval history'
 ,p_static_id=>'approval-history'
+,p_template=>4075786578761660127
+,p_display_sequence=>40
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>40
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select approval_level, approver_role, status, action_by_name, action_on, comments',
 '  from p2s_v_pr_history',
 ' where pr_id = :P11_PR_ID',
 ' order by approval_level'))
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P11_PR_ID'
+,p_display_condition_type=>'ITEM_IS_NOT_NULL'
+,p_display_when_condition=>'P11_PR_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
-,p_plug_display_condition_type=>'ITEM_IS_NOT_NULL'
-,p_plug_display_when_condition=>'P11_PR_ID'
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -3247,24 +3243,23 @@ wwv_flow_imp_page.create_page(
 ,p_required_role=>wwv_flow_imp.id(31000000000000000002)
 ,p_protection_level=>'C'
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000118)
-,p_plug_name=>'Request'
+,p_name=>'Request'
 ,p_static_id=>'request'
+,p_template=>4075786578761660127
+,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>10
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select pr_number, requester_name, warehouse_name, total_amount, justification',
 '  from p2s_v_pr',
 ' where pr_id = :P21_PR_ID'))
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P21_PR_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -3333,16 +3328,17 @@ wwv_flow_imp_page.create_report_columns(
 ,p_derived_column=>'N'
 ,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000124)
-,p_plug_name=>'Lines'
+,p_name=>'Lines'
 ,p_static_id=>'lines'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>20
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select line_no, item_code, item_name, uom, quantity, est_unit_price, line_amount',
 '  from p2s_v_pr_lines',
 ' where pr_id = :P21_PR_ID',
@@ -3350,8 +3346,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P21_PR_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -4026,24 +4020,23 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
 ,p_menu_template_id=>4075790987805660140
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000173)
-,p_plug_name=>'Order'
+,p_name=>'Order'
 ,p_static_id=>'order'
+,p_template=>4075786578761660127
+,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>10
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select po_number, order_date, expected_date, supplier_name, pr_number, warehouse_name, status, total_amount',
 '  from p2s_v_po',
 ' where po_id = :P32_PO_ID'))
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P32_PO_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -4147,16 +4140,17 @@ wwv_flow_imp_page.create_report_columns(
 ,p_derived_column=>'N'
 ,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000182)
-,p_plug_name=>'Lines'
+,p_name=>'Lines'
 ,p_static_id=>'lines'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>20
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select line_no, item_code, item_name, uom, qty_ordered, qty_received, qty_remaining, unit_price, line_amount',
 '  from p2s_v_po_lines',
 ' where po_id = :P32_PO_ID',
@@ -4164,8 +4158,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P32_PO_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -4284,16 +4276,17 @@ wwv_flow_imp_page.create_report_columns(
 ,p_derived_column=>'N'
 ,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000192)
-,p_plug_name=>'Receipts'
+,p_name=>'Receipts'
 ,p_static_id=>'receipts'
+,p_template=>4075786578761660127
+,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>30
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select grn_id, grn_number, receipt_date, status, received_by_name',
 '  from p2s_v_grn',
 ' where po_id = :P32_PO_ID',
@@ -4301,8 +4294,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P32_PO_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -4636,24 +4627,23 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
 ,p_menu_template_id=>4075790987805660140
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000218)
-,p_plug_name=>'Receipt'
+,p_name=>'Receipt'
 ,p_static_id=>'receipt'
+,p_template=>4075786578761660127
+,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>10
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select grn_number, po_number, supplier_name, warehouse_name, receipt_date, status, received_by_name',
 '  from p2s_v_grn',
 ' where grn_id = :P41_GRN_ID'))
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P41_GRN_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -4759,16 +4749,17 @@ wwv_flow_imp_page.create_page_plug(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
 );
-wwv_flow_imp_page.create_page_plug(
+wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(31000000000000000227)
-,p_plug_name=>'Lines on this receipt'
+,p_name=>'Lines on this receipt'
 ,p_static_id=>'lines-on-this-receipt'
+,p_template=>4075786578761660127
+,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlight:t-Report--horizontalBorders'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>30
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select line_no, item_code, item_name, uom, qty_ordered, po_qty_received, po_qty_remaining, qty_received',
 '  from p2s_v_grn_lines',
 ' where grn_id = :P41_GRN_ID',
@@ -4776,8 +4767,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P41_GRN_ID'
 ,p_lazy_loading=>false
-,p_plug_source_type=>'NATIVE_SQL_REPORT'
-,p_plug_query_num_rows=>50
 ,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
