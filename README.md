@@ -71,7 +71,8 @@ Or run the scripts one by one, in this order (SQL Workshop > SQL Scripts):
 
 Then run `06_test_flow.sql` in SQL Commands. Expected result: `16 passed, 0 failed`.
 
-The APEX pages are built on top of these objects: see [docs/APEX_BUILD_GUIDE.md](docs/APEX_BUILD_GUIDE.md).
+Then import the application: App Builder > Import > `apex/f33075.sql` (Application, reuse ID or auto-assign).
+The pages follow [docs/APEX_BUILD_GUIDE.md](docs/APEX_BUILD_GUIDE.md).
 
 ## Demo users
 
@@ -93,8 +94,8 @@ Password for all demo users: `Demo#2026`
 - [x] Automated tests
 - [x] Reporting views, login package, demo data
 - [x] APEX build guide
-- [ ] APEX pages
-- [ ] Dashboard and reports
+- [x] APEX pages (`apex/f33075.sql`)
+- [x] Dashboard and reports
 - [ ] Live demo
 
 All data in this project is fictional.
