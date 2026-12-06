@@ -40,6 +40,8 @@ Purchase Request → Approvals (by amount) → Purchase Order → Goods Receipt 
 - **Error handling:** business errors return clear messages; unexpected errors are logged
 - **Audit columns** on every table (created / updated by and on)
 - **Automated test** for the full flow, including negative cases
+- **Reporting views** (`P2S_V_*`) keep report and dashboard SQL out of the pages
+- **Custom login** (`P2S_AUTH`) against `P2S_USERS` with salted SHA-256 password hashes
 
 ## Data model
 
@@ -50,6 +52,7 @@ Purchase Request → Approvals (by amount) → Purchase Order → Goods Receipt 
 | Receiving | `P2S_GRN_HEADERS`, `P2S_GRN_LINES` |
 | Inventory | `P2S_STOCK_BALANCES`, `P2S_STOCK_MOVEMENTS` |
 | Logging | `P2S_ERROR_LOG` |
+| Views | `P2S_V_PR`, `P2S_V_PENDING_APPROVALS`, `P2S_V_PO`, `P2S_V_GRN`, `P2S_V_STOCK`, `P2S_V_MOVEMENTS`, `P2S_V_KPI`, ... |
 
 ## Installation
 
@@ -60,8 +63,24 @@ Run the scripts in order (SQL Workshop > SQL Scripts):
 3. `03_pkg_core.sql`
 4. `04_pkg_stock.sql`
 5. `05_pkg_purchase.sql`
+6. `07_views.sql`
+7. `08_pkg_auth.sql`
+8. `09_demo_data.sql` (optional demo transactions for the dashboard)
 
-Then run `06_test_flow.sql` in SQL Commands. Expected result: all tests passed, 0 failed.
+Then run `06_test_flow.sql` in SQL Commands. Expected result: `16 passed, 0 failed`.
+
+The APEX pages are built on top of these objects: see [docs/APEX_BUILD_GUIDE.md](docs/APEX_BUILD_GUIDE.md).
+
+## Demo users
+
+Password for all demo users: `Demo#2026`
+
+| Username | Role | Can do |
+|---|---|---|
+| `SARA.REQ` | Requester | Create and submit purchase requests |
+| `OMAR.MGR` | Manager | Approval level 1 |
+| `LINA.FIN` | Finance | Approval level 2 (above 1,000), create purchase orders |
+| `KHALED.STORE` | Storekeeper | Receive goods, adjust stock |
 
 `00_drop_all.sql` removes all P2S objects (development only).
 
@@ -70,6 +89,8 @@ Then run `06_test_flow.sql` in SQL Commands. Expected result: all tests passed, 
 - [x] Data model
 - [x] Business logic packages
 - [x] Automated tests
+- [x] Reporting views, login package, demo data
+- [x] APEX build guide
 - [ ] APEX pages
 - [ ] Dashboard and reports
 - [ ] Live demo
