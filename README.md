@@ -2,7 +2,9 @@
 
 An Oracle APEX application that manages the full purchasing cycle, from purchase request to stock on hand.
 
-**Stack:** Oracle APEX 26.1 · Oracle Database · SQL · PL/SQL
+**Stack:** Oracle APEX 26.2 · Oracle Database · SQL · PL/SQL
+
+**Live demo:** _coming soon_ (demo users below, password `Demo#2026`)
 
 ## Business flow
 
@@ -54,6 +56,31 @@ Purchase Request → Approvals (by amount) → Purchase Order → Goods Receipt 
 | Logging | `P2S_ERROR_LOG` |
 | Views | `P2S_V_PR`, `P2S_V_PENDING_APPROVALS`, `P2S_V_PO`, `P2S_V_GRN`, `P2S_V_STOCK`, `P2S_V_MOVEMENTS`, `P2S_V_KPI`, ... |
 
+## Application pages
+
+| Page | What it does | Who |
+|---|---|---|
+| 1 Dashboard | KPI cards, purchase orders by month, requests by status, items below reorder level | Everyone |
+| 10 / 11 / 12 Purchase Requests | List, request header + lines, add/delete lines, submit, cancel, approval history | Requester |
+| 20 / 21 My Approvals | Pending approvals for the user's role, approve or reject with comments | Manager, Finance |
+| 30 / 31 / 32 Purchase Orders | List, create PO from an approved request, PO details with lines and receipts | Finance |
+| 40 / 41 Goods Receipts | Receive full or partial quantities, post the receipt | Storekeeper |
+| 50 / 51 / 52 Inventory | Stock on hand, movement ledger, stock adjustment | Storekeeper |
+| 60-70 Administration | Users, suppliers, warehouses, items, approval rules, error log | Admin |
+
+Menus and buttons are shown by role (APEX authorization schemes that call `P2S_APP.HAS_ROLE`),
+and every button calls a PL/SQL package procedure: pages never write to the transaction tables directly.
+
+## Project structure
+
+```
+01-09_*.sql          database scripts (tables, seed data, packages, views, login, demo data)
+install_all.sql      01-05 + 07-09 in one file
+06_test_flow.sql     automated end-to-end test (16 checks)
+apex/f33075.sql      APEX application export
+docs/                APEX build guide, portfolio text
+```
+
 ## Installation
 
 Quick install: upload and run `install_all.sql` (SQL Workshop > SQL Scripts). It contains scripts 01-05 and 07-09 in the right order.
@@ -71,7 +98,7 @@ Or run the scripts one by one, in this order (SQL Workshop > SQL Scripts):
 
 Then run `06_test_flow.sql` in SQL Commands. Expected result: `16 passed, 0 failed`.
 
-Then import the application: App Builder > Import > `apex/f33075.sql` (Application, reuse ID or auto-assign).
+Then import the application: App Builder > Import > `apex/f33075.sql` (reuse the ID or let APEX assign a new one).
 The pages follow [docs/APEX_BUILD_GUIDE.md](docs/APEX_BUILD_GUIDE.md).
 
 ## Demo users
